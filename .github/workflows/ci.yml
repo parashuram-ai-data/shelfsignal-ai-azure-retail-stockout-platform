@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (stdlib only, no installs)
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+      - name: Smoke runs
+        run: |
+          PYTHONPATH=src python3 -m shelfsignal.generate --events 10000 --seed 42 --out /tmp/smoke
+          PYTHONPATH=src python3 -m shelfsignal.phase4 --demo > /tmp/demo.json
+          python3 -m py_compile databricks/*.py azure_ml/*.py azure_ai/*.py
