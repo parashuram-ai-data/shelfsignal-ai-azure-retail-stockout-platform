@@ -1,0 +1,6 @@
+data/
+*.jsonl.gz
+__pycache__/
+*.pyc
+results/phase5-progress.json
+results/phase5-run.log

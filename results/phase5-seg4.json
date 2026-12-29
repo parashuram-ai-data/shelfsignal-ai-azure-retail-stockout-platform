@@ -1,0 +1,184 @@
+{
+  "synthetic_data": true,
+  "note": "Synthetic Walmart-style data; not real Walmart data. Local stdlib runner; Azure execution unmeasured.",
+  "tier": "10000000 events (dev/eval tier)",
+  "seed": 46,
+  "generation": {
+    "records": 10000000,
+    "elapsed_seconds": 231.896,
+    "events_per_second": 43123,
+    "raw_jsonl_bytes": 4167307972,
+    "bronze_compressed_bytes": 341769734,
+    "by_event_type": {
+      "delivery": 800057,
+      "inventory": 1498589,
+      "price_promo": 300787,
+      "return": 400504,
+      "sale": 7000063
+    },
+    "defect_counts": {
+      "duplicate": 199754,
+      "invalid": 98634,
+      "late": 489639,
+      "phantom_inventory": 44176
+    },
+    "scenario_counts": {
+      "demand_spike": 209113,
+      "normal": 9665464,
+      "phantom_inventory": 45083,
+      "supplier_delay": 80340
+    },
+    "sha256_of_records": "b9e633a65b409741ee9e3e3f097ccf8b1707cb346c2aad2645557911c03133b6"
+  },
+  "pipeline": {
+    "records_seen": 10000000,
+    "applied": 9633986,
+    "applied_by_type": {
+      "delivery": 776073,
+      "inventory": 1453963,
+      "price_promo": 291885,
+      "return": 388361,
+      "sale": 6723704
+    },
+    "quarantined": 169633,
+    "quarantine_reasons": {
+      "below_minimum": 128395,
+      "missing_field": 41238
+    },
+    "false_quarantines": 0,
+    "quarantined_zero_quantity_stockout_capped": 68942,
+    "duplicates_removed": 196381,
+    "double_counted_duplicates": 0,
+    "late_accepted": 481279,
+    "too_late_quarantined": 0,
+    "phantom_suspected_flags": 1371,
+    "planted_defects_evaluator": {
+      "duplicate": 199754,
+      "invalid": 98634,
+      "late": 499774,
+      "phantom_tracked_inventory": 866
+    },
+    "duplicate_outcomes": {
+      "duplicate_removed": 196381,
+      "quarantined": 3373
+    },
+    "invalid_outcomes": {
+      "quarantined": 98634
+    },
+    "late_outcomes": {
+      "applied": 481279,
+      "duplicate_removed": 9958,
+      "quarantined": 8537
+    },
+    "recall": {
+      "duplicate_not_applied": 1.0,
+      "invalid_quarantined": 1.0,
+      "late_flagged_and_accepted": 0.963,
+      "phantom_tracked_detected": 0.9746
+    },
+    "phantom_tracked": {
+      "detected": 844,
+      "false_flag": 527,
+      "missed": 22
+    },
+    "freshness_replay_derived": {
+      "definition": "available_time = ingest_time + trigger interval (300s design); source delay = ingest_time - event_time from record timestamps. Replay-derived, not live Azure latency.",
+      "source_delay_p50_minutes": 5.0,
+      "source_delay_p95_minutes": 10.0,
+      "available_after_ingest_minutes": 5.0,
+      "available_after_event_p95_minutes": 15.0
+    },
+    "gold_state_sizes": {
+      "tracked_pairs": 500,
+      "stores": 5000,
+      "skus": 100000,
+      "categories": 16,
+      "suppliers": 5000,
+      "dedupe_ids_retained_at_end": 929
+    },
+    "elapsed_seconds": 427.722,
+    "events_per_second": 23380,
+    "silver_compressed_bytes": 327134091,
+    "quarantine_compressed_bytes": 6174485,
+    "inventory_accuracy_tracked_cohort": {
+      "pairs_scored": 500,
+      "pairs_missing_estimate": 0,
+      "within_2_units": 494,
+      "within_2_units_pct": 98.8,
+      "mean_abs_error_units": 0.514,
+      "max_abs_error_units": 81
+    }
+  },
+  "baseline_nightly_batch": {
+    "records_seen": 10000000,
+    "applied": 9830367,
+    "dropped_basic_validation": 169633,
+    "duplicates_applied_double_counted": 196381,
+    "duplicate_sales_quantity_double_counted": 572720,
+    "sales_quantity_total_incl_duplicates": 28594681,
+    "tracked_pairs_below_static_reorder_point_50": 353,
+    "freshness_replay_derived": {
+      "definition": "visible at next 02:00 UTC batch after ingest_time; source delay = ingest_time - event_time. Replay-derived from timestamps.",
+      "visible_after_ingest_p50_minutes": 720.0,
+      "visible_after_ingest_p95_minutes": 1368.0,
+      "visible_after_ingest_max_minutes": 1440,
+      "source_delay_p95_minutes": 67.0
+    },
+    "elapsed_seconds": 145.774,
+    "events_per_second": 68599,
+    "inventory_accuracy_tracked_cohort": {
+      "pairs_scored": 500,
+      "pairs_missing_estimate": 0,
+      "within_2_units": 240,
+      "within_2_units_pct": 48.0,
+      "mean_abs_error_units": 30.95,
+      "max_abs_error_units": 271
+    }
+  },
+  "before_after_measured": {
+    "inventory_accuracy_within_2_units_pct": {
+      "before_baseline": 48.0,
+      "after_pipeline": 98.8,
+      "target_after": 98.0
+    },
+    "inventory_mean_abs_error_units": {
+      "before_baseline": 30.95,
+      "after_pipeline": 0.514
+    },
+    "double_counted_duplicates": {
+      "before_baseline": 196381,
+      "after_pipeline": 0,
+      "target_after": 0
+    },
+    "freshness_visible_after_ingest_p95_minutes_replay_derived": {
+      "before_baseline": 1368.0,
+      "after_pipeline_trigger_design": 5.0,
+      "target_after": 5.0
+    },
+    "planted_defect_recall_after": {
+      "duplicate_not_applied": 1.0,
+      "invalid_quarantined": 1.0,
+      "late_flagged_and_accepted": 0.963,
+      "phantom_tracked_detected": 0.9746
+    },
+    "false_quarantines_after": 0
+  },
+  "still_targets_not_measured": [
+    "stockout warning lead time (Phase 3 forecasting)",
+    "stockout hours reduction (Phase 3 simulation)",
+    "forecast WAPE (Phase 3)",
+    "alert precision / false alerts (Phase 3/4)",
+    "investigation time evidence pack (Phase 4 agent)",
+    "unsafe automatic orders (Phase 4 agent; no agent yet)",
+    "excess inventory / lost sales (modelled only)",
+    "Azure throughput, freshness and cost at scale (no Azure deployment)"
+  ],
+  "gold_files_bytes": {
+    "tracked_stock.json": 194418,
+    "store_aggregates.json": 849694,
+    "supplier_aggregates.json": 597304,
+    "top1000_sku_aggregates.json": 74958
+  },
+  "total_elapsed_seconds": 805.642,
+  "data_deleted_after_measuring": true
+}

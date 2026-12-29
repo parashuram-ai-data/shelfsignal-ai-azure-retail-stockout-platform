@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="940" fill="#0b1f3a"/>
+  <text x="60" y="70" font-size="44" font-weight="700" fill="#ffffff">ShelfSignal AI — Azure Retail Stockout Platform</text>
+  <text x="60" y="108" font-size="21" fill="#f5c542">Synthetic Walmart-style simulation · 5,000 stores · 100,000 SKUs · human approves, agent never orders</text>
+
+  <!-- sources -->
+  <g font-size="19" fill="#0b1f3a">
+    <rect x="60" y="170" width="250" height="120" rx="14" fill="#bfe3ff"/>
+    <text x="85" y="215" font-weight="700">Store events</text>
+    <text x="85" y="245">sales · inventory</text>
+    <text x="85" y="272">deliveries · returns</text>
+    <rect x="60" y="330" width="250" height="120" rx="14" fill="#bfe3ff"/>
+    <text x="85" y="375" font-weight="700">Batch master data</text>
+    <text x="85" y="405">suppliers · products</text>
+    <text x="85" y="432">stores · prices</text>
+    <rect x="60" y="490" width="250" height="120" rx="14" fill="#ffe1a8"/>
+    <text x="85" y="535" font-weight="700">Replenishment SOPs</text>
+    <text x="85" y="565">rules · procedures</text>
+    <text x="85" y="592">8 docs · 29 sections</text>
+  </g>
+
+  <!-- azure ingestion -->
+  <g font-size="19" fill="#ffffff">
+    <rect x="400" y="170" width="270" height="120" rx="14" fill="#0078d4"/>
+    <text x="425" y="215" font-weight="700">Azure Event Hubs</text>
+    <text x="425" y="245">live streaming inbox</text>
+    <text x="425" y="272">32 partitions by store</text>
+    <rect x="400" y="330" width="270" height="120" rx="14" fill="#0078d4"/>
+    <text x="425" y="375" font-weight="700">Azure Data Factory</text>
+    <text x="425" y="405">scheduled batch only</text>
+    <text x="425" y="432">master-data pipelines</text>
+    <rect x="400" y="490" width="270" height="120" rx="14" fill="#5c2d91"/>
+    <text x="425" y="535" font-weight="700">Azure AI Search</text>
+    <text x="425" y="565">SOP RAG + citations</text>
+    <text x="425" y="592">retrieval top-1 96.9%</text>
+  </g>
+
+  <!-- processing -->
+  <rect x="760" y="170" width="330" height="280" rx="14" fill="#107c41"/>
+  <g font-size="20" fill="#ffffff">
+    <text x="790" y="220" font-weight="700" font-size="23">Azure Databricks</text>
+    <text x="790" y="252">Structured Streaming · PySpark</text>
+    <text x="790" y="292">Bronze → Silver → Gold</text>
+    <text x="790" y="324">Delta Lake on ADLS Gen2</text>
+    <text x="790" y="356">dedupe · late events · quarantine</text>
+    <text x="790" y="388">watermark · idempotent MERGE</text>
+    <text x="790" y="420" fill="#ffe1a8">100M tier: 23,406 events/sec local</text>
+  </g>
+  <rect x="760" y="490" width="330" height="120" rx="14" fill="#5c2d91"/>
+  <g font-size="19" fill="#ffffff">
+    <text x="790" y="535" font-weight="700">Azure Machine Learning</text>
+    <text x="790" y="565">demand forecast · stockout risk</text>
+    <text x="790" y="592">WAPE 12.82% vs 17.20% baseline</text>
+  </g>
+
+  <!-- agent + human -->
+  <rect x="1180" y="170" width="360" height="280" rx="14" fill="#b4009e"/>
+  <g font-size="20" fill="#ffffff">
+    <text x="1210" y="220" font-weight="700" font-size="23">Azure OpenAI Agent</text>
+    <text x="1210" y="252">investigates stockout alerts</text>
+    <text x="1210" y="292">allowlisted tools only</text>
+    <text x="1210" y="324">NO order-placement tool</text>
+    <text x="1210" y="356">evidence pack + SOP citations</text>
+    <text x="1210" y="388">root-cause accuracy 96.3%</text>
+    <text x="1210" y="420" fill="#ffe1a8">0 unsafe automatic actions</text>
+  </g>
+  <rect x="1180" y="490" width="360" height="120" rx="14" fill="#f5c542"/>
+  <g font-size="20" fill="#0b1f3a">
+    <text x="1210" y="535" font-weight="700">Human planner approves</text>
+    <text x="1210" y="565">approve · edit · reject · hold</text>
+    <text x="1210" y="592">only approval creates an order</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#ffffff" stroke-width="4" fill="none" marker-end="url(#arr)">
+    <path d="M310 230 H392"/><path d="M310 390 H392"/>
+    <path d="M670 230 H752"/><path d="M535 450 V500 H752" />
+    <path d="M310 550 H392"/><path d="M670 550 H752"/>
+    <path d="M1090 310 H1172"/><path d="M925 450 V482"/>
+    <path d="M1090 550 H1172"/><path d="M1360 450 V482"/>
+  </g>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0 0 L9 3 L0 6 Z" fill="#ffffff"/></marker></defs>
+
+  <!-- scorecard strip -->
+  <rect x="60" y="670" width="1480" height="200" rx="14" fill="#ffffff"/>
+  <g font-size="21" fill="#0b1f3a">
+    <text x="90" y="720" font-weight="700" font-size="24">Before → After (same synthetic ground truth; measured unless marked modelled)</text>
+    <text x="90" y="765">Inventory accuracy 47.72% → 98.14% (±2 units, 100M headline tier, segmented)</text>
+    <text x="90" y="805">Duplicates double-counted 1,966,421 → 0 · invalid quarantined 100% · false quarantines 0</text>
+    <text x="90" y="845">Alert precision 91.06% · median warning 96 h before stockout · stockout hours −36.65% (modelled in simulator)</text>
+  </g>
+  <text x="60" y="915" font-size="17" fill="#9db8d9">Local stdlib runners measured; Azure services are design/code only until deployed. 1B events = architecture capacity, not a measured result.</text>
+</svg>

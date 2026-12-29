@@ -1,0 +1,270 @@
+{
+  "synthetic_data": true,
+  "note": "Synthetic Walmart-style tracked-cohort demand simulation; not real Walmart data. Local stdlib ridge model; Azure ML execution unmeasured. Policy/business outcomes modelled inside the simulator.",
+  "config": {
+    "pairs": 600,
+    "days": 560,
+    "seed": 42,
+    "fresh_holdout_seed": 20261271,
+    "horizon_days": 7,
+    "splits": {
+      "train": [
+        56,
+        336
+      ],
+      "tune": [
+        336,
+        448
+      ],
+      "holdout": [
+        448,
+        553
+      ]
+    }
+  },
+  "simulation": {
+    "pair_days": 336000,
+    "censored_day_share": 0.0759,
+    "stockout_day_share": 0.074,
+    "daily_wape_observed_vs_true": 0.0643,
+    "daily_wape_corrected_vs_true": 0.028
+  },
+  "tuning_reported_separately": {
+    "grid": [
+      {
+        "corrected": true,
+        "lambda": 0.1,
+        "tune_wape": 0.1318
+      },
+      {
+        "corrected": true,
+        "lambda": 1.0,
+        "tune_wape": 0.1318
+      },
+      {
+        "corrected": true,
+        "lambda": 10.0,
+        "tune_wape": 0.1318
+      },
+      {
+        "corrected": true,
+        "lambda": 100.0,
+        "tune_wape": 0.1319
+      },
+      {
+        "corrected": true,
+        "lambda": 1000.0,
+        "tune_wape": 0.1312
+      },
+      {
+        "corrected": false,
+        "lambda": 0.1,
+        "tune_wape": 0.1461
+      },
+      {
+        "corrected": false,
+        "lambda": 1.0,
+        "tune_wape": 0.1462
+      },
+      {
+        "corrected": false,
+        "lambda": 10.0,
+        "tune_wape": 0.1462
+      },
+      {
+        "corrected": false,
+        "lambda": 100.0,
+        "tune_wape": 0.1464
+      },
+      {
+        "corrected": false,
+        "lambda": 1000.0,
+        "tune_wape": 0.1486
+      }
+    ],
+    "chosen": {
+      "corrected": true,
+      "lambda": 1000.0,
+      "alert_threshold": 0.8
+    },
+    "alert_threshold_grid": [
+      {
+        "threshold": 0.3,
+        "precision": 0.5951,
+        "recall": 0.869,
+        "f1": 0.7064,
+        "alerts": 7217
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.6486,
+        "recall": 0.8457,
+        "f1": 0.7341,
+        "alerts": 6625
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.7044,
+        "recall": 0.804,
+        "f1": 0.7509,
+        "alerts": 5941
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.7675,
+        "recall": 0.7468,
+        "f1": 0.757,
+        "alerts": 5200
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.8378,
+        "recall": 0.7013,
+        "f1": 0.7635,
+        "alerts": 4371
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.8951,
+        "recall": 0.6173,
+        "f1": 0.7307,
+        "alerts": 3413
+      },
+      {
+        "threshold": 0.85,
+        "precision": 0.9285,
+        "recall": 0.5653,
+        "f1": 0.7028,
+        "alerts": 2838
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.9611,
+        "recall": 0.4717,
+        "f1": 0.6328,
+        "alerts": 2158
+      },
+      {
+        "threshold": 0.95,
+        "precision": 0.9834,
+        "recall": 0.3262,
+        "f1": 0.4899,
+        "alerts": 1262
+      }
+    ]
+  },
+  "time_holdout": {
+    "origins": 9000,
+    "model_wape": 0.1296,
+    "model_bias": -0.0022,
+    "moving_average_wape": 0.1697,
+    "moving_average_bias": -0.0801,
+    "seasonal_naive_wape": 0.2378,
+    "seasonal_naive_bias": -0.1243,
+    "by_category_wape": {
+      "apparel": 0.1267,
+      "auto": 0.1298,
+      "bakery": 0.1259,
+      "beverages": 0.1353,
+      "dairy": 0.1277,
+      "electronics": 0.1328,
+      "frozen": 0.1323,
+      "grocery": 0.1347,
+      "household": 0.1293,
+      "meat": 0.1315,
+      "personal_care": 0.1263,
+      "pet": 0.1347,
+      "pharmacy": 0.1232,
+      "produce": 0.1409,
+      "snacks": 0.1186,
+      "toys": 0.1243
+    }
+  },
+  "fresh_seed_holdout_headline": {
+    "origins": 9000,
+    "model_wape": 0.1282,
+    "model_bias": -0.0063,
+    "moving_average_wape": 0.172,
+    "moving_average_bias": -0.0849,
+    "seasonal_naive_wape": 0.2398,
+    "seasonal_naive_bias": -0.1307,
+    "by_category_wape": {
+      "apparel": 0.1294,
+      "auto": 0.14,
+      "bakery": 0.1327,
+      "beverages": 0.1292,
+      "dairy": 0.1306,
+      "electronics": 0.1198,
+      "frozen": 0.1327,
+      "grocery": 0.1275,
+      "household": 0.1144,
+      "meat": 0.1393,
+      "personal_care": 0.13,
+      "pet": 0.1318,
+      "pharmacy": 0.1208,
+      "produce": 0.1189,
+      "snacks": 0.131,
+      "toys": 0.1268
+    }
+  },
+  "alerts_time_holdout": {
+    "alerts": 3444,
+    "matched_alerts": 3177,
+    "realised_stockout_episodes": 2611,
+    "detected_realised_episodes": 1726,
+    "precision": 0.9225,
+    "recall": 0.661,
+    "false_alert_rate": 0.0775,
+    "false_alerts_per_pair_week": 0.0297,
+    "median_lead_hours": 96.0,
+    "mean_lead_hours": 78.2
+  },
+  "alerts_fresh_holdout_headline": {
+    "alerts": 3346,
+    "matched_alerts": 3047,
+    "realised_stockout_episodes": 2598,
+    "detected_realised_episodes": 1664,
+    "precision": 0.9106,
+    "recall": 0.6405,
+    "false_alert_rate": 0.0894,
+    "false_alerts_per_pair_week": 0.0332,
+    "median_lead_hours": 96.0,
+    "mean_lead_hours": 80.7
+  },
+  "policy_simulation_modelled": {
+    "window_days": [
+      448,
+      560
+    ],
+    "baseline_static": {
+      "stockout_hours": 132959.1,
+      "lost_units": 315101,
+      "demand_units": 2660368,
+      "fill_rate": 0.8816,
+      "avg_inventory_units_per_pair": 41.86,
+      "avg_inventory_value_dollars_per_pair": 4196.66,
+      "excess_inventory_units_per_pair": 0.05,
+      "orders": 63907,
+      "emergency_orders": 522
+    },
+    "forecast_driven": {
+      "stockout_hours": 84234.0,
+      "lost_units": 189032,
+      "demand_units": 2660368,
+      "fill_rate": 0.9289,
+      "avg_inventory_units_per_pair": 52.11,
+      "avg_inventory_value_dollars_per_pair": 5244.53,
+      "excess_inventory_units_per_pair": 0.06,
+      "orders": 64496,
+      "emergency_orders": 390
+    },
+    "change_pct": {
+      "stockout_hours": -36.65,
+      "lost_units": -40.01,
+      "avg_inventory_units": 24.47,
+      "excess_inventory_units": null,
+      "emergency_orders": -25.29
+    }
+  },
+  "elapsed_seconds": 32.4
+}

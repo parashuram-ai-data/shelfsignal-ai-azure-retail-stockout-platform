@@ -1,0 +1,183 @@
+{
+  "synthetic_data": true,
+  "note": "Synthetic Walmart-style data; not real Walmart data. Local stdlib runner; Azure execution unmeasured. Segmented run: 10 segments x 10000000 events, each a complete generation+pipeline+baseline run on its own ground truth (seeds 42..), aggregated; not one continuous stream.",
+  "tier": "100000000 events (headline tier, segmented)",
+  "phase": 5,
+  "completed": true,
+  "segments": 10,
+  "segment_events": 10000000,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "generation": {
+    "records": 100000000,
+    "elapsed_seconds": 2341.194,
+    "events_per_second": 42713,
+    "raw_jsonl_bytes": 41672447764,
+    "bronze_compressed_bytes": 3417432371,
+    "by_event_type": {
+      "delivery": 8002202,
+      "inventory": 14998615,
+      "price_promo": 2998364,
+      "return": 4001852,
+      "sale": 69998967
+    },
+    "defect_counts": {
+      "duplicate": 2000576,
+      "invalid": 980165,
+      "late": 4897119,
+      "phantom_inventory": 440553
+    },
+    "scenario_counts": {
+      "demand_spike": 2099578,
+      "normal": 96649150,
+      "phantom_inventory": 449626,
+      "supplier_delay": 801646
+    },
+    "sha256_of_records_by_segment": [
+      "ce5603466dfef7577a1432939c9a2d2a3107ea108e12776fafcac9b0b7204976",
+      "ca7a581bb4314913b80e31bcb59eb958d8c3043d03665aaeb1041378e6fcdf40",
+      "85b2d33896657083186aa543477c221acfc12b3820b6465550bcd07d54b44a4e",
+      "f6780889d701615aa1421baba8e0d8fba6edea3b167efb84cbeb251da682e1d2",
+      "b9e633a65b409741ee9e3e3f097ccf8b1707cb346c2aad2645557911c03133b6",
+      "9e1b2277cc887289e6be28e01b80f72517c01a479a8ae72fbf9e662a7a5d88e9",
+      "6f1588e41ee5bdc9b1db0d6e4db9439e616206ce0702ed2e6871a4c605273f50",
+      "9d9f6daf836b52ba2e156bfe4a68fb325253c64ce45c4365f5c119c4d3b12d65",
+      "b2bf4fade85ae72f25c7d113ff0605e1cfd519de29d9e1244e67adb25dfe86d1",
+      "a5d3806442af927a3e835d70cad37b3e5ae2250060c03d0e6289a50e00fe2427"
+    ]
+  },
+  "pipeline": {
+    "records_seen": 100000000,
+    "applied": 96333510,
+    "applied_by_type": {
+      "delivery": 7763155,
+      "inventory": 14550902,
+      "price_promo": 2909368,
+      "return": 3882118,
+      "sale": 67227967
+    },
+    "quarantined": 1700069,
+    "quarantine_reasons": {
+      "below_minimum": 1290266,
+      "missing_field": 409803
+    },
+    "false_quarantines": 0,
+    "quarantined_zero_quantity_stockout_capped": 699780,
+    "duplicates_removed": 1966421,
+    "double_counted_duplicates": 0,
+    "late_accepted": 4813913,
+    "too_late_quarantined": 0,
+    "phantom_suspected_flags": 13694,
+    "planted_defects_evaluator": {
+      "duplicate": 2000576,
+      "invalid": 980165,
+      "late": 4997489,
+      "phantom_tracked_inventory": 8668
+    },
+    "duplicate_outcomes": {
+      "duplicate_removed": 1966421,
+      "quarantined": 34155
+    },
+    "late_outcomes": {
+      "applied": 4813913,
+      "duplicate_removed": 98692,
+      "quarantined": 84884
+    },
+    "recall": {
+      "duplicate_not_applied": 1.0,
+      "invalid_quarantined": 1.0,
+      "late_flagged_and_accepted": 0.9633,
+      "phantom_tracked_detected": 0.9802
+    },
+    "phantom_tracked": {
+      "detected": 8496,
+      "false_flag": 5198,
+      "missed": 172
+    },
+    "phantom_precision": 0.6204,
+    "freshness_replay_derived": {
+      "definition": "available_time = ingest_time + trigger interval (300s design); source delay = ingest_time - event_time from record timestamps. Replay-derived, not live Azure latency.",
+      "source_delay_p50_minutes": 5.0,
+      "source_delay_p95_minutes": 60.0,
+      "available_after_ingest_minutes": 5.0,
+      "available_after_event_p95_minutes": 65.0
+    },
+    "elapsed_seconds": 4272.5,
+    "events_per_second": 23406,
+    "silver_compressed_bytes": 3271036249,
+    "quarantine_compressed_bytes": 61815025,
+    "inventory_accuracy_tracked_cohort": {
+      "pairs_scored": 5000,
+      "pairs_missing_estimate": 0,
+      "within_2_units": 4907,
+      "within_2_units_pct": 98.14,
+      "mean_abs_error_units": 0.864,
+      "max_abs_error_units": 235
+    }
+  },
+  "baseline_nightly_batch": {
+    "records_seen": 100000000,
+    "applied": 98299931,
+    "dropped_basic_validation": 1700069,
+    "duplicates_applied_double_counted": 1966421,
+    "duplicate_sales_quantity_double_counted": 5715034,
+    "freshness_replay_derived": {
+      "definition": "visible at next 02:00 UTC batch after ingest_time; source delay = ingest_time - event_time. Replay-derived from timestamps.",
+      "visible_after_ingest_p50_minutes": 719.0,
+      "visible_after_ingest_p95_minutes": 1368.0,
+      "visible_after_ingest_max_minutes": 1440,
+      "source_delay_p95_minutes": 67.0,
+      "visible_after_ingest_p95_minutes_mean_of_segments": 1367.8
+    },
+    "elapsed_seconds": 1463.011,
+    "events_per_second": 68352,
+    "inventory_accuracy_tracked_cohort": {
+      "pairs_scored": 5000,
+      "pairs_missing_estimate": 0,
+      "within_2_units": 2386,
+      "within_2_units_pct": 47.72,
+      "mean_abs_error_units": 30.551,
+      "max_abs_error_units": 425
+    }
+  },
+  "before_after_measured": {
+    "inventory_accuracy_within_2_units_pct": {
+      "before_baseline": 47.72,
+      "after_pipeline": 98.14,
+      "target_after": 98.0
+    },
+    "inventory_mean_abs_error_units": {
+      "before_baseline": 30.551,
+      "after_pipeline": 0.864
+    },
+    "double_counted_duplicates": {
+      "before_baseline": 1966421,
+      "after_pipeline": 0,
+      "target_after": 0
+    },
+    "freshness_visible_after_ingest_p95_minutes_replay_derived": {
+      "before_baseline_mean_of_segments": 1367.8,
+      "after_pipeline_trigger_design": 5.0,
+      "target_after": 5.0
+    },
+    "planted_defect_recall_after": {
+      "duplicate_not_applied": 1.0,
+      "invalid_quarantined": 1.0,
+      "late_flagged_and_accepted": 0.9633,
+      "phantom_tracked_detected": 0.9802
+    },
+    "false_quarantines_after": 0
+  },
+  "total_elapsed_seconds": 8079.64,
+  "data_deleted_after_measuring": true
+}

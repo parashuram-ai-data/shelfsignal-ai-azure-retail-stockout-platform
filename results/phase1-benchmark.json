@@ -1,0 +1,161 @@
+{
+  "synthetic_data": true,
+  "note": "Synthetic Walmart-style data; not real Walmart data.",
+  "config": {
+    "events": 1000000,
+    "seed": 42,
+    "stores": 5000,
+    "skus": 100000,
+    "days": 365,
+    "chunk_size": 50000,
+    "duplicate_rate": 0.02,
+    "late_rate": 0.05,
+    "invalid_rate": 0.01,
+    "phantom_rate": 0.03,
+    "supplier_delay_rate": 0.1,
+    "demand_spike_rate": 0.03,
+    "tracked_pairs": 500,
+    "tracked_share": 0.02
+  },
+  "records": 1000000,
+  "elapsed_seconds": 21.916,
+  "events_per_second": 45629,
+  "raw_jsonl_bytes": 415914207,
+  "compressed_bytes": 32959118,
+  "compression_ratio": 12.62,
+  "by_event_type": {
+    "delivery": 79811,
+    "inventory": 149746,
+    "price_promo": 29963,
+    "return": 40068,
+    "sale": 700412
+  },
+  "defect_counts": {
+    "duplicate": 20051,
+    "invalid": 9861,
+    "late": 49498,
+    "phantom_inventory": 4390
+  },
+  "scenario_counts": {
+    "demand_spike": 21033,
+    "normal": 966604,
+    "phantom_inventory": 4493,
+    "supplier_delay": 7870
+  },
+  "tracked_pairs": 500,
+  "tracked_initial_stock_total": 86997,
+  "tracked_final_stock_total": 21307,
+  "sha256_of_records": "541ee927a6671132f3a210ecf47145f4800cd71b4a52f42061096e1a8d7275fb",
+  "files": [
+    {
+      "path": "event_type=sale/chunk-00000.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680128
+    },
+    {
+      "path": "event_type=sale/chunk-00001.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680803
+    },
+    {
+      "path": "event_type=sale/chunk-00002.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1681591
+    },
+    {
+      "path": "event_type=sale/chunk-00003.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1681485
+    },
+    {
+      "path": "event_type=inventory/chunk-00000.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1286102
+    },
+    {
+      "path": "event_type=sale/chunk-00004.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1679824
+    },
+    {
+      "path": "event_type=sale/chunk-00005.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680536
+    },
+    {
+      "path": "event_type=sale/chunk-00006.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680739
+    },
+    {
+      "path": "event_type=sale/chunk-00007.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680987
+    },
+    {
+      "path": "event_type=delivery/chunk-00000.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 2030952
+    },
+    {
+      "path": "event_type=sale/chunk-00008.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1679790
+    },
+    {
+      "path": "event_type=inventory/chunk-00001.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1284742
+    },
+    {
+      "path": "event_type=sale/chunk-00009.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680462
+    },
+    {
+      "path": "event_type=sale/chunk-00010.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1682686
+    },
+    {
+      "path": "event_type=sale/chunk-00011.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1681109
+    },
+    {
+      "path": "event_type=sale/chunk-00012.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680455
+    },
+    {
+      "path": "event_type=sale/chunk-00013.jsonl.gz",
+      "records": 50000,
+      "compressed_bytes": 1680304
+    },
+    {
+      "path": "event_type=sale/chunk-00014.jsonl.gz",
+      "records": 412,
+      "compressed_bytes": 14305
+    },
+    {
+      "path": "event_type=delivery/chunk-00001.jsonl.gz",
+      "records": 29811,
+      "compressed_bytes": 1211480
+    },
+    {
+      "path": "event_type=inventory/chunk-00002.jsonl.gz",
+      "records": 49746,
+      "compressed_bytes": 1278117
+    },
+    {
+      "path": "event_type=return/chunk-00000.jsonl.gz",
+      "records": 40068,
+      "compressed_bytes": 1296953
+    },
+    {
+      "path": "event_type=price_promo/chunk-00000.jsonl.gz",
+      "records": 29963,
+      "compressed_bytes": 1025568
+    }
+  ]
+}
